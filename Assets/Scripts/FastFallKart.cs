@@ -19,6 +19,7 @@ public class FastFallKart : MonoBehaviour
 
     void FixedUpdate ()
     {
+        if (rb.isKinematic || !rb.useGravity) return;
         //Aplica una fuerza constante hacia abajo para simular mas peso:
         rb.AddForce(Physics.gravity * (factorGravedad - 1) * rb.mass);
     }

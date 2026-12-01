@@ -20208,8 +20208,12 @@ MonoBehaviour:
   bumpDecay: 12
   rearWheelTransforms: []
   boostVFX: {fileID: 6527629470183632916}
-  skidTrails: []
-  driftSparksVFX: []
+  skidTrails:
+  - {fileID: 1834476798803078144}
+  - {fileID: 5011061598963400422}
+  driftSparksVFX:
+  - {fileID: 4537788161553223159}
+  - {fileID: 598100545902567987}
   spawnPlayers: {fileID: 0}
 --- !u!114 &8142889382212112459
 MonoBehaviour:
@@ -20419,6 +20423,27 @@ MonoBehaviour:
   muzzleFlash: {fileID: 0}
   audioSource: {fileID: 0}
   fireSound: {fileID: 0}
+--- !u!65 &5124848730349025967
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8679858347937846303}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.718456, y: 1.324424, z: 4.360652}
+  m_Center: {x: -0.000677, y: 0.462212, z: -0.072777}
 --- !u!1 &8935788541234508407
 GameObject:
   m_ObjectHideFlags: 0
@@ -20604,24 +20629,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e376dc7d74e3b76438ff29494a801c99, type: 3}
   m_PrefabInstance: {fileID: 8795243011570068507}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &5124848730349025967
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8679858347937846303}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.0594, y: 1.399095, z: 3.938477}
-  m_Center: {x: 0.000085, y: 0.499548, z: 0.011381}

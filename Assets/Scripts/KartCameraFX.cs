@@ -53,6 +53,7 @@ public class KartCameraFX : MonoBehaviour
     private void Awake()
     {
         cam = GetComponent<Camera>();
+        if (kart == null) kart = GetComponentInParent<KartController>();
         if (baseFOV <= 0f) baseFOV = cam.fieldOfView;
         basePosition = transform.localPosition;
     }

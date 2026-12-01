@@ -51,7 +51,13 @@ public class PowerUpPickup : MonoBehaviour, IPunObservable
         rb.isKinematic = true;
         rb.useGravity = false;
         renderers = (pickupVisual != null ? pickupVisual : gameObject).GetComponentsInChildren<Renderer>(true);
-        if (pickupVisual != null && collectClip != null) collectClip.SampleAnimation(pickupVisual, 0f);
+        if (pickupVisual != null && collectClip != null)
+        {
+            // LootBoxFinal usa un clip Generic. El Player necesita el Animator en la raíz de sus huesos.
+            if (!collectClip.legacy && !pickupVisual.TryGetComponent<Animator>(out _))
+                pickupVisual.AddComponent<Animator>();
+            collectClip.SampleAnimation(pickupVisual, 0f);
+        }
     }
 
     private void Update()
@@ -143,8 +149,7 @@ public class PowerUpPickup : MonoBehaviour, IPunObservable
     private void GrantPickup(int kartViewId, int selected, int grantedAmmo, double respawnAt, PhotonMessageInfo info)
     {
         if (info.Sender != PhotonNetwork.MasterClient) return;
-        availableAt = respawnAt;
-        SetCollected(true);
+        ApplyRespawnTime(respawnAt);
         var playerView = PhotonView.Find(kartViewId);
         if (playerView != null && playerView.IsMine)
         {
@@ -186,8 +191,16 @@ public class PowerUpPickup : MonoBehaviour, IPunObservable
         if (stream.IsWriting) stream.SendNext(availableAt);
         else
         {
-            availableAt = (double)stream.ReceiveNext();
-            SetCollected(Now < availableAt);
+            double respawnAt = (double)stream.ReceiveNext();
+            if (info.Sender == view.Controller) ApplyRespawnTime(respawnAt);
         }
+    }
+
+    private void ApplyRespawnTime(double respawnAt)
+    {
+        // Una actualización de posición/estado anterior puede llegar después del RPC de recogida.
+        if (respawnAt < availableAt) return;
+        availableAt = respawnAt;
+        SetCollected(Now < availableAt);
     }
 }

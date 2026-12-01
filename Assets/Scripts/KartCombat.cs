@@ -20,6 +20,8 @@ public class KartCombat : MonoBehaviour, IPunObservable
     private int tickDamage = 1;
     private GameObject burningVisual;
     private bool remoteHidden;
+    private bool hasRemoteState;
+    private int remoteStateTimestamp;
     private readonly List<Renderer> hiddenRenderers = new List<Renderer>();
     private readonly List<Collider> hiddenColliders = new List<Collider>();
 
@@ -56,14 +58,15 @@ public class KartCombat : MonoBehaviour, IPunObservable
         for (int i = 0; i < hits && health.IsAlive && !health.IsProtected; i++) health.TakeHit();
     }
 
-    public void Ignite(GameObject effectPrefab, float duration, float interval, int damage)
+    public void Ignite(GameObject effectPrefab, float duration, float interval, int damage, float elapsed = 0f)
     {
-        if (!IsLocal || !health.IsAlive || health.IsProtected || duration <= 0f) return;
+        if (!IsLocal || !health.IsAlive || health.IsProtected || duration <= elapsed) return;
         bool wasBurning = IsBurning;
         tickInterval = Mathf.Max(.1f, interval);
         tickDamage = Mathf.Max(1, damage);
-        burnUntil = System.Math.Max(burnUntil, Now + duration);
-        if (!wasBurning) nextBurnTick = Now + tickInterval;
+        double start = Now - elapsed;
+        burnUntil = System.Math.Max(burnUntil, start + duration);
+        if (!wasBurning) nextBurnTick = start + tickInterval;
         if (burningEffectPrefab == null) burningEffectPrefab = effectPrefab;
         ShowBurning();
         if (!wasBurning) BroadcastState();
@@ -90,7 +93,18 @@ public class KartCombat : MonoBehaviour, IPunObservable
         if (burningVisual != null || burningEffectPrefab == null || !health.IsAlive) return;
         burningVisual = Instantiate(burningEffectPrefab, transform);
         burningVisual.name = "KartBurningEffect";
-        burningVisual.transform.localPosition = burningEffectOffset;
+        var chassis = GetComponent<BoxCollider>();
+        Vector3 anchor = burningEffectOffset;
+        if (chassis != null && !chassis.isTrigger)
+        {
+            anchor.y = Mathf.Max(anchor.y, chassis.size.y * .5f);
+            anchor += chassis.center;
+        }
+        else if (TryGetComponent<Rigidbody>(out var body))
+        {
+            anchor += transform.InverseTransformPoint(body.worldCenterOfMass);
+        }
+        burningVisual.transform.localPosition = anchor;
         burningVisual.transform.localRotation = Quaternion.identity;
         burningVisual.transform.localScale = Vector3.one * burningEffectScale;
         foreach (var col in burningVisual.GetComponentsInChildren<Collider>()) col.enabled = false;
@@ -98,7 +112,9 @@ public class KartCombat : MonoBehaviour, IPunObservable
         {
             var main = ps.main;
             main.scalingMode = ParticleSystemScalingMode.Hierarchy;
-            ps.Play();
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.loop = true;
+            ps.Play(false);
         }
     }
 
@@ -127,12 +143,16 @@ public class KartCombat : MonoBehaviour, IPunObservable
     [PunRPC]
     private void ReceiveState(int value, double burningUntil, PhotonMessageInfo info)
     {
-        if (view == null || info.Sender != view.Controller || IsLocal) return;
-        ApplyRemoteState(value, burningUntil);
+        ApplyRemoteState(value, burningUntil, info);
     }
 
-    private void ApplyRemoteState(int value, double burningUntil)
+    private void ApplyRemoteState(int value, double burningUntil, PhotonMessageInfo info)
     {
+        if (view == null || info.Sender != view.Controller || IsLocal) return;
+        // Un paquete de movimiento anterior puede llegar después del RPC de muerte o reaparición.
+        if (hasRemoteState && unchecked(info.SentServerTimestamp - remoteStateTimestamp) < 0) return;
+        hasRemoteState = true;
+        remoteStateTimestamp = info.SentServerTimestamp;
         health.ApplyReplicatedHealth(value);
         burnUntil = value > 0 ? burningUntil : 0d;
         if (IsBurning) ShowBurning(); else StopBurning(false);
@@ -170,7 +190,7 @@ public class KartCombat : MonoBehaviour, IPunObservable
         {
             int value = (int)stream.ReceiveNext();
             double until = (double)stream.ReceiveNext();
-            if (!IsLocal) ApplyRemoteState(value, until);
+            ApplyRemoteState(value, until, info);
         }
     }
 }

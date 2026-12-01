@@ -216,20 +216,17 @@ public class DestructibleTarget : MonoBehaviour
     /// <summary>
     /// Dado un Transform (por ejemplo el de un collider que tocó algo),
     /// devuelve el DestructibleTarget del kart al que pertenece, buscando
-    /// hacia arriba y en los hijos cercanos. Devuelve null si no hay.
+    /// en sus padres o dentro del mismo Rigidbody. Devuelve null si no hay.
     /// </summary>
     public static DestructibleTarget Find(Transform from)
     {
-        var t = from.GetComponentInParent<DestructibleTarget>();
-        if (t != null) return t;
+        var target = from.GetComponentInParent<DestructibleTarget>();
+        if (target != null) return target;
 
-        Transform p = from;
-        for (int i = 0; i < 3 && p != null && t == null; i++)
-        {
-            t = p.GetComponentInChildren<DestructibleTarget>();
-            p = p.parent;
-        }
-        return t;
+        var body = from.GetComponentInParent<Rigidbody>();
+        if (body == null) return null;
+        target = body.GetComponentInChildren<DestructibleTarget>();
+        return target != null && target.GetComponentInParent<Rigidbody>() == body ? target : null;
     }
 
     /// <summary>Restaura vida sin mantener un segundo contador en KartHealth.</summary>

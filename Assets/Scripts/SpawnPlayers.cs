@@ -33,6 +33,15 @@ public class SpawnPlayers : MonoBehaviourPunCallbacks
 
     private void Start()
     {
+        if (!PhotonNetwork.IsConnected && !PhotonNetwork.InRoom && scenePreviewKart != null)
+        {
+            RespawnPoint point = RespawnPoint.GetRandom();
+            if (point != null)
+                scenePreviewKart.transform.SetPositionAndRotation(point.transform.position, point.transform.rotation);
+            scenePreviewKart.SetActive(true);
+            DriftChargeUI.BindSceneToLocalKart(scenePreviewKart.GetComponent<KartController>());
+            return;
+        }
         InitializeRoomPlayer();
     }
 

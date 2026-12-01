@@ -35,12 +35,12 @@ public static class PowerUpDamage
     }
 
     public static void Ignite(DestructibleTarget target, GameObject owner, GameObject flamePrefab,
-        float duration, float interval, int damagePerTick)
+        float duration, float interval, int damagePerTick, float elapsed = 0f)
     {
         if (target == null || !target.IsAlive || target.IsProtected || IsOwner(target, owner) ||
             !IsLocallyControlled(target.gameObject)) return;
         var combat = target.GetComponent<KartCombat>();
         if (combat == null) combat = target.gameObject.AddComponent<KartCombat>();
-        combat.Ignite(flamePrefab, duration, interval, damagePerTick);
+        combat.Ignite(flamePrefab, duration, interval, damagePerTick, elapsed);
     }
 }

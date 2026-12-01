@@ -18,26 +18,21 @@ public class MolotovFireArea : MonoBehaviour
         burnDuration = burningSeconds;
         interval = tickInterval;
         endsAt = Time.time + lifetime;
-        var sphere = gameObject.AddComponent<SphereCollider>();
-        sphere.isTrigger = true;
-        sphere.radius = radius;
-        var body = gameObject.AddComponent<Rigidbody>();
-        body.isKinematic = true;
-        body.useGravity = false;
         if (flames != null)
         {
-            Quaternion facing = Quaternion.LookRotation(normal);
+            Quaternion facing = Quaternion.FromToRotation(Vector3.up, normal);
             for (int i = 0; i < 5; i++)
             {
                 float angle = i * Mathf.PI * .5f;
-                Vector3 offset = i == 4 ? Vector3.zero : Quaternion.FromToRotation(Vector3.up, normal) * new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius * .5f;
+                Vector3 offset = i == 4 ? Vector3.zero : facing * new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius * .5f;
                 var effect = Instantiate(flames, transform.position + offset, facing, transform);
                 effect.transform.localScale = Vector3.one * .5f;
                 foreach (var ps in effect.GetComponentsInChildren<ParticleSystem>(true))
                 {
                     var main = ps.main;
                     main.scalingMode = ParticleSystemScalingMode.Hierarchy;
-                    ps.Play();
+                    main.loop = true;
+                    ps.Play(false);
                 }
             }
         }

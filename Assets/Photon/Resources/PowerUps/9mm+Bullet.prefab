@@ -55,7 +55,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.7471729, y: 0.75022477, z: 1.3853542}
+  m_Size: {x: 0.009, y: 0.009, z: 0.023686}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &8332026792022373989
 Rigidbody:
@@ -98,7 +98,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 40
   lifeTime: 5
-  collisionRadius: 0.25
+  collisionRadius: 0.0045
   impactVFXPrefab: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
   impactVFXLifetime: 4
 --- !u!114 &4876393217618775813
@@ -133,15 +133,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 86975c7f2995bef4bb8696cca81d5326, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.63085132
+      value: 0.063085132
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86975c7f2995bef4bb8696cca81d5326, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.63085132
+      value: 0.063085132
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86975c7f2995bef4bb8696cca81d5326, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.56168901
+      value: 0.056168901
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86975c7f2995bef4bb8696cca81d5326, type: 3}
       propertyPath: m_LocalPosition.x

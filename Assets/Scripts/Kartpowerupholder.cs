@@ -72,7 +72,7 @@ public class KartPowerUpHolder : MonoBehaviour
     public bool Collect(PowerUpType type, int amount)
     {
         if (!CanControl() || amount <= 0 || !SupportsPowerUp(type)) return false;
-        CancelUse();
+        if (currentType != type) CancelUse();
         var powerUp = powerUps[type];
         ammo = Mathf.Min(powerUp.MaxAmmo, currentType == type ? ammo + amount : amount);
         currentType = type;
@@ -162,7 +162,11 @@ public class KartPowerUpHolder : MonoBehaviour
     }
 
     private void OnDisable() => CancelUse();
-    private void OnApplicationFocus(bool focused) { if (!focused) CancelUse(); }
+    private void OnApplicationFocus(bool focused)
+    {
+        // Al volver a la ventana puede faltar el evento de soltar ESPACIO. La ráfaga ya disparada sigue sola.
+        if (!focused && chargingPowerUp != null) CancelUse();
+    }
 
     private void OnGUI()
     {

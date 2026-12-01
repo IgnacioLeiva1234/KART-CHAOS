@@ -20,6 +20,9 @@ public static class MolotovTrajectory
             if (hit.distance >= best) continue;
             best = hit.distance;
             closest = hit;
+            // Si otro auto entra en la esfera entre dos pasos, el barrido comienza
+            // solapado y Unity devuelve el origen del mundo como punto de impacto.
+            if (hit.distance == 0f) closest.point = from;
         }
         return best < float.MaxValue;
     }

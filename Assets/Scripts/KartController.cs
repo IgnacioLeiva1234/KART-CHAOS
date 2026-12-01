@@ -70,6 +70,9 @@ public class KartController : MonoBehaviour, IPunInstantiateMagicCallback
     // Componentes del kart.
     private Rigidbody rb;
     private PhotonView view;
+    private bool CanDrive => !rb.isKinematic && (PhotonNetwork.InRoom
+        ? view.IsMine && view.InstantiationId > 0
+        : !PhotonNetwork.IsConnected && !view.isRuntimeInstantiated);
     private Collider[] groundProbeColliders;
     private readonly RaycastHit[] groundHits = new RaycastHit[32];
     private readonly ContactPoint[] collisionContacts = new ContactPoint[24];
@@ -142,9 +145,9 @@ public class KartController : MonoBehaviour, IPunInstantiateMagicCallback
     {
         if (gameObject.scene.name != "DustyTerrain") return;
 
-        maxSpeed = 14f;
+        maxSpeed = 16f;
         turnRate = 80f;
-        acceleration = 10.5f;
+        acceleration = 10f;
     }
 
     private void Awake()
@@ -192,7 +195,7 @@ public class KartController : MonoBehaviour, IPunInstantiateMagicCallback
 
     private void FixedUpdate()
     {
-        if (view.IsMine)
+        if (CanDrive)
         {
             float dt = Time.fixedDeltaTime;
 
@@ -687,7 +690,7 @@ public class KartController : MonoBehaviour, IPunInstantiateMagicCallback
 
     private void RecordWallContacts(Collision collision)
     {
-        if (rb == null || rb.isKinematic || view == null || !view.IsMine) return;
+        if (!CanDrive) return;
         // Conserva el límite vertical también al tocar ruedas o techo de otro kart,
         // pero deja libre su empujón horizontal en lugar de filtrarlo como una pared.
         if (collision.collider.GetComponentInParent<KartController>() != null)

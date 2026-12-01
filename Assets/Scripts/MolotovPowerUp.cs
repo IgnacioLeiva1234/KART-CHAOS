@@ -84,7 +84,9 @@ public class MolotovPowerUp : KartPowerUp
     {
         origin = launchPoint.position + Vector3.up * .35f;
         Vector3 forward = Vector3.ProjectOnPlane(owner.transform.forward, Vector3.up).normalized;
-        Vector3 desired = owner.transform.position + forward * AimDistance;
+        var body = owner.GetComponent<Rigidbody>();
+        Vector3 chassisCenter = body != null ? body.worldCenterOfMass : owner.transform.position;
+        Vector3 desired = chassisCenter + forward * AimDistance;
         float best = float.MaxValue;
         RaycastHit ground = default;
         foreach (var hit in Physics.RaycastAll(desired + Vector3.up * 25f, Vector3.down, 60f, ~0, QueryTriggerInteraction.Ignore))

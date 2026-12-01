@@ -5,7 +5,7 @@ using Hashtable = ExitGames.Client.Photon.Hashtable;
 /// <summary>Datos compartidos del flujo de selección; cada jugador conserva su propio auto.</summary>
 public static class CarSelectionState
 {
-    public const string ClassicPrefab = "Auto.4.3 Variant 1";
+    public const string ClassicPrefab = "Auto.4.3 Variant";
     public const string NissanPrefab = "NissanR34";
     public const string PrefabProperty = "kartPrefab";
     public const string ReadyProperty = "kartReady";

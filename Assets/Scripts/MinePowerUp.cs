@@ -12,7 +12,7 @@ public class MinePowerUp : KartPowerUp
 {
     [Header("Mina")]
     [SerializeField] private GameObject minePrefab;
-    [Tooltip("Qué tan atrás del kart cae la mina.")]
+    [Tooltip("Distancia detrás del kart si el modelo no tiene un MineDropPoint.")]
     [SerializeField] private float distanceBehind = 3f;
     [SerializeField] private float placeCooldown = 0.4f;
 
@@ -26,7 +26,7 @@ public class MinePowerUp : KartPowerUp
 
     public override bool Use(GameObject owner)
     {
-        if (OnCooldown) return false;
+        if (OnCooldown || owner == null || !PowerUpDamage.IsLocallyControlled(owner)) return false;
 
         if (minePrefab == null)
         {
@@ -34,8 +34,9 @@ public class MinePowerUp : KartPowerUp
             return false;
         }
 
-        if (!GetGroundPositionBehind(owner.transform, out Vector3 pos)) return false;
-        GameObject mine = PowerUpNetwork.Spawn(minePrefab, pos, Quaternion.identity, owner);
+        if (!GetGroundBehind(owner.transform, out RaycastHit ground)) return false;
+        GameObject mine = PowerUpNetwork.Spawn(minePrefab, ground.point,
+            Quaternion.FromToRotation(Vector3.up, ground.normal), owner);
         if (mine == null) return false;
 
         StartCooldown(placeCooldown);
@@ -45,28 +46,26 @@ public class MinePowerUp : KartPowerUp
     }
 
     // Punto detrás del kart, apoyado sobre el piso.
-    private bool GetGroundPositionBehind(Transform kart, out Vector3 position)
+    private bool GetGroundBehind(Transform kart, out RaycastHit ground)
     {
-        Vector3 back = -kart.forward;
-        back.y = 0f;
-        back.Normalize();
-
-        Vector3 pos = kart.position + back * distanceBehind;
+        Transform dropPoint = kart.Find("MineDropPoint");
+        Vector3 pos = dropPoint != null ? dropPoint.position :
+            kart.position - Vector3.ProjectOnPlane(kart.forward, Vector3.up).normalized * distanceBehind;
         Vector3 origin = pos + Vector3.up * 3f;
 
         // Rayo hacia abajo; nos quedamos con el primer golpe que NO sea parte del kart.
         RaycastHit[] hits = Physics.RaycastAll(origin, Vector3.down, 12f, ~0, QueryTriggerInteraction.Ignore);
         float best = float.MaxValue;
+        ground = default;
         foreach (var h in hits)
         {
             if (h.transform.IsChildOf(kart) || DestructibleTarget.Find(h.transform) != null || h.normal.y < .4f) continue;
             if (h.distance < best)
             {
                 best = h.distance;
-                pos = h.point;
+                ground = h;
             }
         }
-        position = pos;
         return best < float.MaxValue;
     }
 }

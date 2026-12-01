@@ -18,7 +18,7 @@ MonoBehaviour:
     AppIdChat: 
     AppIdVoice: 
     AppIdVideo: 
-    AppVersion: 
+    AppVersion: kart-2
     UseNameServer: 1
     FixedRegion: sa
     Server: 

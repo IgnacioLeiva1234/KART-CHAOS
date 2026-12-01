@@ -10,11 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 861178003328325375, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.778
+      value: -0.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 861178003328325375, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.19
       objectReference: {fileID: 0}
     - target: {fileID: 861178003328325375, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.306
+      value: -1.3
       objectReference: {fileID: 0}
     - target: {fileID: 6107509770411435962, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
       propertyPath: fireSound
@@ -42,11 +46,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7727272731087295875, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.785
+      value: 0.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 7727272731087295875, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.19
       objectReference: {fileID: 0}
     - target: {fileID: 7727272731087295875, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.232
+      value: -1.3
       objectReference: {fileID: 0}
     - target: {fileID: 8304318310703107749, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -89,21 +97,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8596401558990852962, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
-      propertyPath: turnRate
-      value: 1000
+      propertyPath: maxSpeed
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8596401558990852962, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
+      propertyPath: acceleration
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 8679858347937846303, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
       propertyPath: m_Name
       value: NissanR34
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 4917746319925278959, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
-    - {fileID: 6453275026007436685, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
-    - {fileID: 6075163759579304733, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
-    - {fileID: 3066815669914723957, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
-    - {fileID: 892301492853221726, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
-    - {fileID: 8699374494639380883, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8679858347937846303, guid: b903888c5efb05e4eafec647b7663cd8, type: 3}
@@ -127,7 +133,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 8626bb4611e7bc146b9677a7b875870a, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
